@@ -1,7 +1,7 @@
 # gh-follow-sync
 
-[![tests](https://github.com/PW486/gh-follow-sync/actions/workflows/tests.yml/badge.svg)](https://github.com/PW486/gh-follow-sync/actions/workflows/tests.yml)
-[![release](https://img.shields.io/github/v/release/PW486/gh-follow-sync)](https://github.com/PW486/gh-follow-sync/releases/latest)
+[![tests](https://img.shields.io/github/actions/workflow/status/PW486/gh-follow-sync/tests.yml?style=flat-square&label=tests)](https://github.com/PW486/gh-follow-sync/actions/workflows/tests.yml)
+[![release](https://img.shields.io/github/v/release/PW486/gh-follow-sync?style=flat-square&label=release)](https://github.com/PW486/gh-follow-sync/releases/latest)
 
 A small, one-shot GitHub follow manager:
 
