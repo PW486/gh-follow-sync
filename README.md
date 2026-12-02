@@ -35,49 +35,42 @@ Before following anyone, the tool asks GitHub's GraphQL API for `viewerCanFollow
 
 ## Install
 
-Requires Python 3.10+ and has no third-party dependencies.
+Requires Python 3.10+ and has no third-party dependencies. The project is not published on PyPI, so run or install it from the tagged source.
 
-### Run without installing
+### Try it without installing
 
-If you only want to try it, you can run the tagged source in an ephemeral environment. Nothing is added to your PATH or current Python environment.
-
-With [uv](https://docs.astral.sh/uv/), using `uvx` (`uv tool run`):
+Use [uv](https://docs.astral.sh/uv/)'s `uvx` (`uv tool run`) to run the latest tagged release in an isolated environment:
 
 ```sh
 uvx --from "git+https://github.com/PW486/gh-follow-sync.git@v0.1.0" gh-follow-sync
 ```
 
+`uvx` caches the environment and leaves your PATH and current Python environment untouched. Pass options as usual; for example, add `--apply` to make changes.
+
+### Install for regular use
+
+```sh
+uv tool install "git+https://github.com/PW486/gh-follow-sync.git@v0.1.0"
+```
+
+Change the tag in the URL to install a different release.
+
+<details>
+<summary>Alternatives</summary>
+
 With [pipx](https://pipx.pypa.io/):
-
-```sh
-pipx run --spec "git+https://github.com/PW486/gh-follow-sync.git@v0.1.0" gh-follow-sync
-```
-
-`uvx` builds an isolated environment, runs the command, and keeps the result in its cache (`~/.cache/uv`) instead of installing the tool globally. `pipx run` behaves similarly. Arguments work as usual; append them after the command, for example:
-
-```sh
-uvx --from "git+https://github.com/PW486/gh-follow-sync.git@v0.1.0" gh-follow-sync --apply
-```
-
-If you have Python but neither `uv` nor `pipx`, you can download and run the tagged source in a temporary directory:
-
-```sh
-python3 -c "import io,sys,tempfile,urllib.request,zipfile; d=tempfile.mkdtemp(); zipfile.ZipFile(io.BytesIO(urllib.request.urlopen('https://github.com/PW486/gh-follow-sync/archive/refs/tags/v0.1.0.zip').read())).extractall(d); sys.path.insert(0,d+'/gh-follow-sync-0.1.0'); from gh_follow_sync.cli import main; main()"
-```
-
-This downloads the archive on every run and does not cache it, so prefer `uvx` or `pipx` if you use the tool more than once.
-
-### From the latest release
-
-The latest release is [v0.1.0](https://github.com/PW486/gh-follow-sync/releases/tag/v0.1.0). This project is not published on PyPI; install the tagged source directly with `pipx`:
 
 ```sh
 pipx install "git+https://github.com/PW486/gh-follow-sync.git@v0.1.0"
 ```
 
-Change the tag in the URL to install a different release.
+Or run it without installing:
 
-### From source
+```sh
+pipx run --spec "git+https://github.com/PW486/gh-follow-sync.git@v0.1.0" gh-follow-sync
+```
+
+From a clone:
 
 ```sh
 git clone https://github.com/PW486/gh-follow-sync.git
@@ -87,11 +80,19 @@ source .venv/bin/activate
 python -m pip install -e .
 ```
 
-You can also run it without installing, from a clone:
+You can also run it from the clone without installing:
 
 ```sh
 python3 -m gh_follow_sync
 ```
+
+With only Python and no package manager, download and run the tagged source in a temporary directory (the archive is not cached):
+
+```sh
+python3 -c "import io,sys,tempfile,urllib.request,zipfile; d=tempfile.mkdtemp(); zipfile.ZipFile(io.BytesIO(urllib.request.urlopen('https://github.com/PW486/gh-follow-sync/archive/refs/tags/v0.1.0.zip').read())).extractall(d); sys.path.insert(0,d+'/gh-follow-sync-0.1.0'); from gh_follow_sync.cli import main; main()"
+```
+
+</details>
 
 ## Authenticate
 
