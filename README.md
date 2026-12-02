@@ -37,6 +37,36 @@ Before following anyone, the tool asks GitHub's GraphQL API for `viewerCanFollow
 
 Requires Python 3.10+ and has no third-party dependencies.
 
+### Run without installing
+
+If you only want to try it, you can run the tagged source in an ephemeral environment. Nothing is added to your PATH or current Python environment.
+
+With [uv](https://docs.astral.sh/uv/), using `uvx` (`uv tool run`):
+
+```sh
+uvx --from "git+https://github.com/PW486/gh-follow-sync.git@v0.1.0" gh-follow-sync
+```
+
+With [pipx](https://pipx.pypa.io/):
+
+```sh
+pipx run --spec "git+https://github.com/PW486/gh-follow-sync.git@v0.1.0" gh-follow-sync
+```
+
+`uvx` builds an isolated environment, runs the command, and keeps the result in its cache (`~/.cache/uv`) instead of installing the tool globally. `pipx run` behaves similarly. Arguments work as usual; append them after the command, for example:
+
+```sh
+uvx --from "git+https://github.com/PW486/gh-follow-sync.git@v0.1.0" gh-follow-sync --apply
+```
+
+If you have Python but neither `uv` nor `pipx`, you can download and run the tagged source in a temporary directory:
+
+```sh
+python3 -c "import io,sys,tempfile,urllib.request,zipfile; d=tempfile.mkdtemp(); zipfile.ZipFile(io.BytesIO(urllib.request.urlopen('https://github.com/PW486/gh-follow-sync/archive/refs/tags/v0.1.0.zip').read())).extractall(d); sys.path.insert(0,d+'/gh-follow-sync-0.1.0'); from gh_follow_sync.cli import main; main()"
+```
+
+This downloads the archive on every run and does not cache it, so prefer `uvx` or `pipx` if you use the tool more than once.
+
 ### From the latest release
 
 The latest release is [v0.1.0](https://github.com/PW486/gh-follow-sync/releases/tag/v0.1.0). This project is not published on PyPI; install the tagged source directly with `pipx`:
