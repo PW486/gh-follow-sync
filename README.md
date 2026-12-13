@@ -42,7 +42,7 @@ Requires Python 3.10+ and has no third-party dependencies. The project is not pu
 Use [uv](https://docs.astral.sh/uv/)'s `uvx` (`uv tool run`) to run the latest tagged release in an isolated environment:
 
 ```sh
-uvx --from "git+https://github.com/PW486/gh-follow-sync.git@v0.1.0" gh-follow-sync
+uvx --from "git+https://github.com/PW486/gh-follow-sync.git@v0.1.1" gh-follow-sync
 ```
 
 `uvx` caches the environment and leaves your PATH and current Python environment untouched. Pass options as usual; for example, add `--apply` to make changes.
@@ -50,7 +50,7 @@ uvx --from "git+https://github.com/PW486/gh-follow-sync.git@v0.1.0" gh-follow-sy
 ### Install for regular use
 
 ```sh
-uv tool install "git+https://github.com/PW486/gh-follow-sync.git@v0.1.0"
+uv tool install "git+https://github.com/PW486/gh-follow-sync.git@v0.1.1"
 ```
 
 Change the tag in the URL to install a different release.
@@ -61,13 +61,13 @@ Change the tag in the URL to install a different release.
 With [pipx](https://pipx.pypa.io/):
 
 ```sh
-pipx install "git+https://github.com/PW486/gh-follow-sync.git@v0.1.0"
+pipx install "git+https://github.com/PW486/gh-follow-sync.git@v0.1.1"
 ```
 
 Or run it without installing:
 
 ```sh
-pipx run --spec "git+https://github.com/PW486/gh-follow-sync.git@v0.1.0" gh-follow-sync
+pipx run --spec "git+https://github.com/PW486/gh-follow-sync.git@v0.1.1" gh-follow-sync
 ```
 
 From a clone:
@@ -89,7 +89,7 @@ python3 -m gh_follow_sync
 With only Python and no package manager, download and run the tagged source in a temporary directory (the archive is not cached):
 
 ```sh
-python3 -c "import io,sys,tempfile,urllib.request,zipfile; d=tempfile.mkdtemp(); zipfile.ZipFile(io.BytesIO(urllib.request.urlopen('https://github.com/PW486/gh-follow-sync/archive/refs/tags/v0.1.0.zip').read())).extractall(d); sys.path.insert(0,d+'/gh-follow-sync-0.1.0'); from gh_follow_sync.cli import main; main()"
+python3 -c "import io,sys,tempfile,urllib.request,zipfile; d=tempfile.mkdtemp(); zipfile.ZipFile(io.BytesIO(urllib.request.urlopen('https://github.com/PW486/gh-follow-sync/archive/refs/tags/v0.1.1.zip').read())).extractall(d); sys.path.insert(0,d+'/gh-follow-sync-0.1.1'); from gh_follow_sync.cli import main; main()"
 ```
 
 </details>
